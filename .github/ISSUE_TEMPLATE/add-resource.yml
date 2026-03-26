@@ -1,0 +1,51 @@
+name: Add Resource
+description: Suggest a new resource to add to the list
+title: "Add: [Resource Name]"
+labels: ["enhancement", "new-resource"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Resource Name
+      description: Name of the resource you want to add
+      placeholder: "e.g., Awesome Prompt Tools"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      description: Link to the resource
+      placeholder: "https://github.com/user/repo"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Which section should this resource be added to?
+      options:
+        - Prompt Libraries & Collections
+        - Prompt Engineering Guides
+        - Prompt Management Tools
+        - System Prompt Collections
+        - Prompt Frameworks & Techniques
+        - Prompt Testing & Evaluation
+        - Prompt Optimization
+        - IDE & Editor Integrations
+        - New Section (describe below)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Brief description of the resource (one sentence)
+      placeholder: "A tool for..."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why should this be included?
+      description: Explain why this resource is valuable for the community

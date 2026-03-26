@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#764ba2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f093fb;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0" />
+      <stop offset="50%" style="stop-color:#ffffff;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="200" rx="16" fill="url(#bg)"/>
+  <rect width="800" height="200" rx="16" fill="url(#shine)"/>
+  <!-- Decorative elements -->
+  <circle cx="50" cy="40" r="4" fill="rgba(255,255,255,0.3)"/>
+  <circle cx="120" cy="170" r="3" fill="rgba(255,255,255,0.2)"/>
+  <circle cx="680" cy="50" r="5" fill="rgba(255,255,255,0.25)"/>
+  <circle cx="750" cy="160" r="3" fill="rgba(255,255,255,0.2)"/>
+  <circle cx="200" cy="30" r="2" fill="rgba(255,255,255,0.3)"/>
+  <circle cx="600" cy="175" r="4" fill="rgba(255,255,255,0.15)"/>
+  <!-- Prompt bracket icons -->
+  <text x="80" y="115" font-family="monospace" font-size="48" fill="rgba(255,255,255,0.15)" font-weight="bold">&gt;_</text>
+  <text x="650" y="115" font-family="monospace" font-size="48" fill="rgba(255,255,255,0.15)" font-weight="bold">{}</text>
+  <!-- Main title -->
+  <text x="400" y="90" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="42" fill="white" font-weight="bold">Curated AI Prompts</text>
+  <!-- Subtitle -->
+  <text x="400" y="125" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" fill="rgba(255,255,255,0.85)">A curated collection of prompt engineering resources, templates, and techniques</text>
+  <!-- Tags -->
+  <rect x="220" y="145" width="90" height="24" rx="12" fill="rgba(255,255,255,0.15)"/>
+  <text x="265" y="161" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="rgba(255,255,255,0.9)">Libraries</text>
+  <rect x="320" y="145" width="75" height="24" rx="12" fill="rgba(255,255,255,0.15)"/>
+  <text x="357" y="161" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="rgba(255,255,255,0.9)">Guides</text>
+  <rect x="405" y="145" width="70" height="24" rx="12" fill="rgba(255,255,255,0.15)"/>
+  <text x="440" y="161" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="rgba(255,255,255,0.9)">Tools</text>
+  <rect x="485" y="145" width="105" height="24" rx="12" fill="rgba(255,255,255,0.15)"/>
+  <text x="537" y="161" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="rgba(255,255,255,0.9)">Frameworks</text>
+</svg>

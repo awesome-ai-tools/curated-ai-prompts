@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curated AI Prompts - Prompt Engineering Resources</title>
+  <meta name="description" content="A curated collection of AI prompt engineering resources, templates, and techniques.">
+  <style>
+    :root{--primary:#667eea;--primary-dark:#764ba2;--accent:#f093fb;--bg:#0f0f1a;--bg-card:#1a1a2e;--bg-card-hover:#22223a;--text:#e0e0e0;--text-muted:#888;--border:#2a2a4a;--featured-border:#764ba2}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+    a{color:var(--primary);text-decoration:none;transition:color .2s}a:hover{color:var(--accent)}
+    .header{background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%);padding:3rem 1rem;text-align:center}
+    .header h1{font-size:2.5rem;color:#fff;margin-bottom:.5rem}
+    .header p{color:rgba(255,255,255,.85);font-size:1.1rem;max-width:600px;margin:0 auto 1.5rem}
+    .header-badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}.header-badges img{height:20px}
+    .container{max-width:1100px;margin:0 auto;padding:0 1rem}
+    .featured{background:linear-gradient(135deg,#1a1a3e,#2a1a3e);border:1px solid var(--featured-border);border-radius:12px;padding:2rem;margin:2rem auto;max-width:1100px;display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+    .featured-badge{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:.25rem .75rem;border-radius:20px;display:inline-block;margin-bottom:.5rem}
+    .featured-content{flex:1;min-width:280px}.featured-content h3{font-size:1.4rem;color:#fff;margin-bottom:.5rem}.featured-content p{color:var(--text-muted);margin-bottom:1rem}
+    .featured-links{display:flex;gap:1rem;flex-wrap:wrap}
+    .featured-links a{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:8px;font-size:.9rem;font-weight:500;transition:all .2s}
+    .featured-links .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff}.featured-links .btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+    .featured-links .btn-outline{border:1px solid var(--border);color:var(--text)}.featured-links .btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+    .controls{margin:2rem auto;max-width:1100px;padding:0 1rem}
+    .search-box{position:relative;margin-bottom:1rem}
+    .search-box input{width:100%;padding:.9rem 1rem .9rem 3rem;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:1rem;outline:none;transition:border-color .2s}
+    .search-box input:focus{border-color:var(--primary)}.search-box input::placeholder{color:var(--text-muted)}
+    .search-icon{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:1.1rem}
+    .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem}
+    .filter-btn{padding:.4rem .9rem;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--text-muted);font-size:.8rem;cursor:pointer;transition:all .2s}
+    .filter-btn:hover{border-color:var(--primary);color:var(--primary)}.filter-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+    .result-count{color:var(--text-muted);font-size:.85rem;margin-top:.5rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem;margin:1.5rem auto 3rem;max-width:1100px;padding:0 1rem}
+    .card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;transition:all .2s;display:flex;flex-direction:column}
+    .card:hover{border-color:var(--primary);background:var(--bg-card-hover);transform:translateY(-2px)}
+    .card-category{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--primary);margin-bottom:.5rem}
+    .card h3{font-size:1rem;margin-bottom:.4rem}.card h3 a{color:#fff}.card h3 a:hover{color:var(--accent)}.card p{color:var(--text-muted);font-size:.85rem;flex:1}
+    .submit-btn{position:fixed;bottom:2rem;right:2rem;padding:.8rem 1.5rem;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;border-radius:30px;font-size:.9rem;font-weight:600;cursor:pointer;box-shadow:0 4px 20px rgba(102,126,234,.4);transition:all .2s;z-index:100}
+    .submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(102,126,234,.5)}
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;justify-content:center;align-items:center}.modal-overlay.active{display:flex}
+    .modal{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:500px;width:90%;max-height:85vh;overflow-y:auto}
+    .modal h2{color:#fff;margin-bottom:.5rem}.modal p{color:var(--text-muted);font-size:.9rem;margin-bottom:1.5rem}
+    .modal label{display:block;color:var(--text);font-size:.85rem;font-weight:500;margin-bottom:.3rem}
+    .modal input,.modal select,.modal textarea{width:100%;padding:.6rem .8rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:.9rem;margin-bottom:1rem;outline:none;font-family:inherit}
+    .modal input:focus,.modal select:focus,.modal textarea:focus{border-color:var(--primary)}.modal textarea{min-height:80px;resize:vertical}
+    .modal-actions{display:flex;gap:.75rem;justify-content:flex-end;margin-top:.5rem}
+    .modal-actions button{padding:.6rem 1.2rem;border-radius:8px;font-size:.9rem;font-weight:500;cursor:pointer;border:none}
+    .btn-cancel{background:transparent;border:1px solid var(--border)!important;color:var(--text-muted)}.btn-cancel:hover{border-color:var(--text)!important;color:var(--text)}
+    .btn-submit-form{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff}.btn-submit-form:hover{opacity:.9}
+    .footer{text-align:center;padding:2rem 1rem;color:var(--text-muted);font-size:.85rem;border-top:1px solid var(--border)}.footer a{color:var(--text-muted)}.footer a:hover{color:var(--primary)}
+    @media(max-width:640px){.header h1{font-size:1.8rem}.featured{padding:1.5rem}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="header">
+  <h1>Curated AI Prompts</h1>
+  <p>A curated collection of prompt engineering resources, templates, and techniques</p>
+  <div class="header-badges">
+    <a href="https://awesome.re"><img src="https://awesome.re/badge-flat2.svg" alt="Awesome"></a>
+    <a href="https://github.com/awesome-ai-tools/curated-ai-prompts"><img src="https://img.shields.io/github/stars/awesome-ai-tools/curated-ai-prompts?style=flat-square&color=yellow" alt="Stars"></a>
+    <a href="https://github.com/awesome-ai-tools/curated-ai-prompts"><img src="https://img.shields.io/github/license/awesome-ai-tools/curated-ai-prompts?style=flat-square" alt="License"></a>
+  </div>
+</div>
+<div class="container">
+  <div class="featured">
+    <div class="featured-content">
+      <span class="featured-badge">Featured</span>
+      <h3>Ssemble AI Clipping</h3>
+      <p>Transform long videos into viral short clips with AI-powered clipping. Intelligent video analysis, automatic highlight detection, and professional caption styling -- available as an MCP server.</p>
+      <div class="featured-links">
+        <a href="https://www.npmjs.com/package/@ssemble/mcp-server" class="btn-primary" target="_blank" rel="noopener">MCP Server on npm</a>
+        <a href="https://www.ssemble.com" class="btn-outline" target="_blank" rel="noopener">Visit Website</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="controls">
+  <div class="search-box">
+    <span class="search-icon">&#128269;</span>
+    <input type="text" id="searchInput" placeholder="Search resources..." autocomplete="off">
+  </div>
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="libraries">Libraries</button>
+    <button class="filter-btn" data-filter="guides">Guides</button>
+    <button class="filter-btn" data-filter="tools">Tools</button>
+    <button class="filter-btn" data-filter="system-prompts">System Prompts</button>
+    <button class="filter-btn" data-filter="frameworks">Frameworks</button>
+    <button class="filter-btn" data-filter="testing">Testing</button>
+    <button class="filter-btn" data-filter="optimization">Optimization</button>
+    <button class="filter-btn" data-filter="ide">IDE Integrations</button>
+  </div>
+  <div class="result-count" id="resultCount"></div>
+</div>
+<div class="grid" id="resourceGrid"></div>
+<button class="submit-btn" id="submitBtn">+ Submit Resource</button>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2>Submit a Resource</h2>
+    <p>Suggest a resource to add to the curated list. This will open a GitHub issue.</p>
+    <label for="resName">Resource Name *</label>
+    <input type="text" id="resName" placeholder="e.g., Awesome Prompt Tools">
+    <label for="resUrl">URL *</label>
+    <input type="url" id="resUrl" placeholder="https://github.com/user/repo">
+    <label for="resCat">Category *</label>
+    <select id="resCat">
+      <option value="">Select a category...</option>
+      <option value="Prompt Libraries">Prompt Libraries &amp; Collections</option>
+      <option value="Prompt Engineering Guides">Prompt Engineering Guides</option>
+      <option value="Prompt Management Tools">Prompt Management Tools</option>
+      <option value="System Prompt Collections">System Prompt Collections</option>
+      <option value="Prompt Frameworks">Prompt Frameworks &amp; Techniques</option>
+      <option value="Prompt Testing">Prompt Testing &amp; Evaluation</option>
+      <option value="Prompt Optimization">Prompt Optimization</option>
+      <option value="IDE Integrations">IDE &amp; Editor Integrations</option>
+    </select>
+    <label for="resDesc">Description *</label>
+    <textarea id="resDesc" placeholder="Brief description of the resource..."></textarea>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="cancelBtn">Cancel</button>
+      <button class="btn-submit-form" id="submitFormBtn">Open GitHub Issue</button>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <p>
+    <a href="https://github.com/awesome-ai-tools/curated-ai-prompts">GitHub</a> &middot;
+    <a href="https://github.com/awesome-ai-tools/curated-ai-prompts/blob/main/CONTRIBUTING.md">Contributing</a> &middot;
+    <a href="https://github.com/awesome-ai-tools/curated-ai-prompts/blob/main/LICENSE">MIT License</a>
+    &middot; &copy; 2026 awesome-ai-tools
+  </p>
+</div>
+<script>
+const resources=[{"name": "Awesome ChatGPT Prompts", "url": "https://github.com/f/awesome-chatgpt-prompts", "category": "libraries", "desc": "A collection of prompt examples to be used with the ChatGPT model. Over 100k stars."}, {"name": "Awesome Prompts", "url": "https://github.com/ai-boost/awesome-prompts", "category": "libraries", "desc": "Curated list of chatgpt prompts from the top-rated GPTs in the GPTs Store."}, {"name": "FlowGPT", "url": "https://flowgpt.com/", "category": "libraries", "desc": "Community-driven platform for sharing and discovering ChatGPT prompts."}, {"name": "PromptBase", "url": "https://promptbase.com/", "category": "libraries", "desc": "Marketplace for buying and selling quality prompts for DALL-E, GPT, Midjourney."}, {"name": "ShareGPT", "url": "https://sharegpt.com/", "category": "libraries", "desc": "Share and discover the best ChatGPT conversations."}, {"name": "Prompt Vibes", "url": "https://www.promptvibes.com/", "category": "libraries", "desc": "A large collection of useful ChatGPT prompts organized by category."}, {"name": "Snack Prompt", "url": "https://snackprompt.com/", "category": "libraries", "desc": "A community-driven collection of the best AI prompts."}, {"name": "PromptHero", "url": "https://prompthero.com/", "category": "libraries", "desc": "Search prompts for Stable Diffusion, ChatGPT, and Midjourney models."}, {"name": "Awesome Claude Prompts", "url": "https://github.com/langgptai/awesome-claude-prompts", "category": "libraries", "desc": "Curated list of prompts specifically designed for Claude."}, {"name": "ChatGPT Prompts for Academic Writing", "url": "https://github.com/ahmetbersoz/chatgpt-prompts-for-academic-writing", "category": "libraries", "desc": "Writing prompts for academic research and papers."}, {"name": "Prompt Engineering Guide Prompts", "url": "https://github.com/dair-ai/Prompt-Engineering-Guide", "category": "libraries", "desc": "Comprehensive prompt examples from the DAIR.AI guide."}, {"name": "LangGPT", "url": "https://github.com/langgptai/LangGPT", "category": "libraries", "desc": "Structured prompt framework with reusable prompt templates."}, {"name": "OpenAI Prompt Engineering Guide", "url": "https://platform.openai.com/docs/guides/prompt-engineering", "category": "guides", "desc": "Official guide from OpenAI on strategies and tactics for better results."}, {"name": "Anthropic Prompt Engineering", "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview", "category": "guides", "desc": "Official guide to prompt engineering with Claude."}, {"name": "Google Prompt Design Guide", "url": "https://ai.google.dev/gemini-api/docs/prompting-intro", "category": "guides", "desc": "Strategies for prompting Gemini models effectively."}, {"name": "Brex Prompt Engineering Guide", "url": "https://github.com/brexhq/prompt-engineering", "category": "guides", "desc": "Production-level prompt engineering tips from Brex."}, {"name": "Prompt Engineering Guide by DAIR.AI", "url": "https://www.promptingguide.ai/", "category": "guides", "desc": "Comprehensive educational resource covering techniques, papers, and tools."}, {"name": "Learn Prompting", "url": "https://learnprompting.org/", "category": "guides", "desc": "Free, open-source course on communicating with AI."}, {"name": "Prompt Engineering for Developers", "url": "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/", "category": "guides", "desc": "Andrew Ng short course on prompt engineering for developers."}, {"name": "Microsoft Prompt Engineering", "url": "https://github.com/microsoft/generative-ai-for-beginners/tree/main/04-prompt-engineering-fundamentals", "category": "guides", "desc": "Microsoft curriculum on prompt engineering basics."}, {"name": "LLM Prompt Engineering Simplified", "url": "https://github.com/AkmmusAI/LLM-Prompt-Engineering-Simplified-Book", "category": "guides", "desc": "Open-source book on LLM prompt engineering techniques."}, {"name": "Prompt Engineering by Lilian Weng", "url": "https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/", "category": "guides", "desc": "Deep technical exploration of prompt engineering methods."}, {"name": "LangSmith", "url": "https://smith.langchain.com/", "category": "tools", "desc": "LangChain platform for debugging, testing, evaluating, and monitoring LLM apps."}, {"name": "Langfuse", "url": "https://github.com/langfuse/langfuse", "category": "tools", "desc": "Open-source LLM engineering platform with prompt management and tracing."}, {"name": "Humanloop", "url": "https://humanloop.com/", "category": "tools", "desc": "Platform for prompt engineering, evaluation, and monitoring at scale."}, {"name": "PromptLayer", "url": "https://promptlayer.com/", "category": "tools", "desc": "Log, search, and manage prompt templates."}, {"name": "Helicone", "url": "https://github.com/Helicone/helicone", "category": "tools", "desc": "Open-source LLM observability platform with prompt versioning and analytics."}, {"name": "Pezzo", "url": "https://github.com/pezzolabs/pezzo", "category": "tools", "desc": "Open-source AI development toolkit for prompt management and observability."}, {"name": "Agenta", "url": "https://github.com/Agenta-AI/agenta", "category": "tools", "desc": "Open-source end-to-end LLMOps platform for prompt engineering."}, {"name": "PromptHub", "url": "https://www.prompthub.us/", "category": "tools", "desc": "Collaborative prompt management platform for teams."}, {"name": "Portkey", "url": "https://github.com/Portkey-AI/gateway", "category": "tools", "desc": "AI gateway with prompt management, caching, and fallback capabilities."}, {"name": "Keywords AI", "url": "https://keywordsai.co/", "category": "tools", "desc": "Unified LLM API with prompt management and monitoring."}, {"name": "Anthropic System Prompts", "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts", "category": "system-prompts", "desc": "Official documentation on using system prompts with Claude."}, {"name": "System Prompts by mustvlad", "url": "https://github.com/mustvlad/ChatGPT-System-Prompts", "category": "system-prompts", "desc": "Collection of ChatGPT system prompts for various use cases."}, {"name": "Leaked System Prompts", "url": "https://github.com/jujumilk3/leaked-system-prompts", "category": "system-prompts", "desc": "Collection of leaked system prompts from various AI products."}, {"name": "LLM System Prompts", "url": "https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools", "category": "system-prompts", "desc": "System prompts and models of AI tools including ChatGPT, Claude."}, {"name": "Awesome GPT System Prompts", "url": "https://github.com/CyberAlbSecOP/Awesome_GPT_Super_Prompting", "category": "system-prompts", "desc": "Curated collection of system prompts and jailbreaks."}, {"name": "Fabric Patterns", "url": "https://github.com/danielmiessler/fabric", "category": "system-prompts", "desc": "Daniel Miessler collection of AI prompt patterns for common tasks."}, {"name": "ChatGPT Custom Instructions", "url": "https://github.com/DenisSergeevitch/chatgpt-custom-instructions", "category": "system-prompts", "desc": "Collection of useful custom instructions for ChatGPT."}, {"name": "System Prompt Database", "url": "https://github.com/LouisShark/chatgpt_system_prompt", "category": "system-prompts", "desc": "ChatGPT system prompt collection with categorization."}, {"name": "GPTs Prompt Collection", "url": "https://github.com/linexjlin/GPTs", "category": "system-prompts", "desc": "Leaked prompts of GPTs from the OpenAI GPT Store."}, {"name": "Chain-of-Thought Prompting", "url": "https://arxiv.org/abs/2201.11903", "category": "frameworks", "desc": "Original paper by Wei et al. on eliciting reasoning through chain-of-thought."}, {"name": "Tree of Thoughts", "url": "https://github.com/princeton-nlp/tree-of-thought-llm", "category": "frameworks", "desc": "Princeton implementation of deliberate problem solving with LLMs."}, {"name": "ReAct: Reasoning and Acting", "url": "https://arxiv.org/abs/2210.03629", "category": "frameworks", "desc": "Paper on synergizing reasoning and acting in language models."}, {"name": "Self-Consistency", "url": "https://arxiv.org/abs/2203.11171", "category": "frameworks", "desc": "Technique for improving chain-of-thought reasoning."}, {"name": "Reflexion", "url": "https://github.com/noahshinn/reflexion", "category": "frameworks", "desc": "Language agents with verbal reinforcement learning for self-reflection."}, {"name": "Graph of Thoughts", "url": "https://github.com/spcl/graph-of-thoughts", "category": "frameworks", "desc": "Framework for solving problems with LLMs using graph-based reasoning."}, {"name": "Prompt Chaining", "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chain-prompts", "category": "frameworks", "desc": "Anthropic guide to breaking complex tasks into subtasks."}, {"name": "Few-Shot Prompting", "url": "https://www.promptingguide.ai/techniques/fewshot", "category": "frameworks", "desc": "Using examples within prompts to improve output quality."}, {"name": "Constitutional AI", "url": "https://arxiv.org/abs/2212.08073", "category": "frameworks", "desc": "Anthropic approach to harmlessness from AI feedback."}, {"name": "Skeleton-of-Thought", "url": "https://arxiv.org/abs/2307.15337", "category": "frameworks", "desc": "Parallel decoding technique that makes LLM generation faster."}, {"name": "Meta-Prompting", "url": "https://arxiv.org/abs/2401.12954", "category": "frameworks", "desc": "Enhancing language models with task-agnostic scaffolding."}, {"name": "RAG", "url": "https://arxiv.org/abs/2005.11401", "category": "frameworks", "desc": "Foundational paper on augmenting LLMs with retrieved knowledge."}, {"name": "Promptfoo", "url": "https://github.com/promptfoo/promptfoo", "category": "testing", "desc": "Open-source tool for testing and evaluating LLM prompts with CI/CD."}, {"name": "Braintrust", "url": "https://www.braintrust.dev/", "category": "testing", "desc": "Enterprise platform for evaluating, testing, and monitoring AI apps."}, {"name": "DeepEval", "url": "https://github.com/confident-ai/deepeval", "category": "testing", "desc": "Open-source evaluation framework for LLMs with 14+ metrics."}, {"name": "Ragas", "url": "https://github.com/explodinggradients/ragas", "category": "testing", "desc": "Evaluation framework for RAG pipelines."}, {"name": "OpenAI Evals", "url": "https://github.com/openai/evals", "category": "testing", "desc": "OpenAI framework for evaluating LLM performance on various tasks."}, {"name": "Evalverse", "url": "https://github.com/UpstageAI/evalverse", "category": "testing", "desc": "Unified evaluation framework for large language models."}, {"name": "Giskard", "url": "https://github.com/Giskard-AI/giskard", "category": "testing", "desc": "Testing framework for ML models including LLMs."}, {"name": "Phoenix (Arize)", "url": "https://github.com/Arize-ai/phoenix", "category": "testing", "desc": "Open-source AI observability platform for experimentation and evaluation."}, {"name": "TruLens", "url": "https://github.com/truera/trulens", "category": "testing", "desc": "Evaluation and tracking for LLM experiments."}, {"name": "Patronus AI", "url": "https://www.patronus.ai/", "category": "testing", "desc": "Automated AI evaluation and red-teaming platform."}, {"name": "DSPy", "url": "https://github.com/stanfordnlp/dspy", "category": "optimization", "desc": "Stanford framework for programming (not prompting) foundation models."}, {"name": "OPRO", "url": "https://arxiv.org/abs/2309.03409", "category": "optimization", "desc": "Google DeepMind method for optimization by prompting LLMs."}, {"name": "TextGrad", "url": "https://github.com/zou-group/textgrad", "category": "optimization", "desc": "Automatic differentiation via text for LLM optimization."}, {"name": "EvoPrompt", "url": "https://arxiv.org/abs/2309.08532", "category": "optimization", "desc": "Evolutionary approach to automatic prompt optimization."}, {"name": "PromptBreeder", "url": "https://arxiv.org/abs/2309.16797", "category": "optimization", "desc": "Self-referential self-improvement via prompt evolution."}, {"name": "AdalFlow", "url": "https://github.com/SylphAI-Inc/AdalFlow", "category": "optimization", "desc": "Library for building and auto-optimizing LLM task pipelines."}, {"name": "Auto-Prompt", "url": "https://github.com/Eladlev/AutoPrompt", "category": "optimization", "desc": "Automatic prompt optimization framework."}, {"name": "APET", "url": "https://arxiv.org/abs/2311.09661", "category": "optimization", "desc": "Automated prompt engineering through LLM-driven optimization."}, {"name": "PromptAgent", "url": "https://arxiv.org/abs/2310.16427", "category": "optimization", "desc": "Strategic planning with language models for prompt optimization."}, {"name": "Cursor Rules", "url": "https://cursor.directory/", "category": "ide", "desc": "Community-curated collection of .cursorrules files for Cursor IDE."}, {"name": "Awesome CursorRules", "url": "https://github.com/PatrickJS/awesome-cursorrules", "category": "ide", "desc": "Curated list of .cursorrules files for enhancing Cursor AI."}, {"name": "CLAUDE.md Patterns", "url": "https://github.com/anthropics/claude-code", "category": "ide", "desc": "Claude Code project configuration using CLAUDE.md files."}, {"name": "Aider Conventions", "url": "https://aider.chat/docs/usage/conventions.html", "category": "ide", "desc": "Aider CONVENTIONS.md system for AI-assisted coding preferences."}, {"name": "Continue.dev", "url": "https://github.com/continuedev/continue", "category": "ide", "desc": "Open-source AI code assistant for VS Code and JetBrains."}, {"name": "GitHub Copilot Instructions", "url": "https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot", "category": "ide", "desc": "Custom instructions for GitHub Copilot in repositories."}, {"name": "Cline Rules", "url": "https://github.com/cline/cline", "category": "ide", "desc": "Autonomous coding agent for VS Code with customizable system prompts."}, {"name": "Windsurf Rules", "url": "https://github.com/nicholasjayantylearning/windsurf-rules", "category": "ide", "desc": "Collection of rules and prompts for Windsurf IDE."}, {"name": "Zed AI System Prompts", "url": "https://zed.dev/docs/assistant/configuration", "category": "ide", "desc": "Configuring system prompts for Zed editor AI assistant."}, {"name": "Awesome AI IDEs", "url": "https://github.com/AICodingBattle/awesome-ai-ides", "category": "ide", "desc": "Curated list of AI-powered IDEs and coding assistants."}];
+const categoryLabels={libraries:"Prompt Libraries",guides:"Engineering Guides",tools:"Management Tools","system-prompts":"System Prompts",frameworks:"Frameworks & Techniques",testing:"Testing & Evaluation",optimization:"Optimization",ide:"IDE Integrations"};
+const grid=document.getElementById("resourceGrid"),searchInput=document.getElementById("searchInput"),resultCount=document.getElementById("resultCount"),filters=document.getElementById("filters");
+let activeFilter="all";
+function renderCards(){grid.innerHTML="";var q=searchInput.value.toLowerCase();var count=0;resources.forEach(function(r){var mf=activeFilter==="all"||r.category===activeFilter;var ms=!q||r.name.toLowerCase().includes(q)||r.desc.toLowerCase().includes(q)||r.category.includes(q);if(mf&&ms){count++;var c=document.createElement("div");c.className="card";c.innerHTML='<div class="card-category">'+(categoryLabels[r.category]||r.category)+'</div><h3><a href="'+r.url+'" target="_blank" rel="noopener">'+r.name+'</a></h3><p>'+r.desc+'</p>';grid.appendChild(c)}});resultCount.textContent=count+" resource"+(count!==1?"s":"")+" found"}
+searchInput.addEventListener("input",renderCards);
+filters.addEventListener("click",function(e){if(e.target.classList.contains("filter-btn")){document.querySelectorAll(".filter-btn").forEach(function(b){b.classList.remove("active")});e.target.classList.add("active");activeFilter=e.target.dataset.filter;renderCards()}});
+var submitBtn=document.getElementById("submitBtn"),modalOverlay=document.getElementById("modalOverlay"),cancelBtn=document.getElementById("cancelBtn"),submitFormBtn=document.getElementById("submitFormBtn");
+submitBtn.addEventListener("click",function(){modalOverlay.classList.add("active")});
+cancelBtn.addEventListener("click",function(){modalOverlay.classList.remove("active")});
+modalOverlay.addEventListener("click",function(e){if(e.target===modalOverlay)modalOverlay.classList.remove("active")});
+submitFormBtn.addEventListener("click",function(){var n=document.getElementById("resName").value.trim(),u=document.getElementById("resUrl").value.trim(),c=document.getElementById("resCat").value,d=document.getElementById("resDesc").value.trim();if(!n||!u||!c||!d){alert("Please fill in all required fields.");return}var title=encodeURIComponent("Add: "+n);var body=encodeURIComponent("## Resource Submission\n\n**Name:** "+n+"\n**URL:** "+u+"\n**Category:** "+c+"\n**Description:** "+d);window.open("https://github.com/awesome-ai-tools/curated-ai-prompts/issues/new?title="+title+"&body="+body+"&labels=enhancement,new-resource","_blank");modalOverlay.classList.remove("active")});
+renderCards();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+name: Report Broken Link
+description: Report a broken or outdated link
+title: "Broken link: [Resource Name]"
+labels: ["bug", "broken-link"]
+body:
+  - type: input
+    id: resource
+    attributes:
+      label: Resource Name
+      description: Name of the resource with the broken link
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Broken URL
+      description: The URL that is broken
+    validations:
+      required: true
+  - type: input
+    id: new_url
+    attributes:
+      label: Updated URL (if known)
+      description: The new or corrected URL, if you know it
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional Details
+      description: Any other relevant information
