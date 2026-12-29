@@ -85,6 +85,7 @@
 | [ChatGPT Prompts for Academic Writing](https://github.com/ahmetbersoz/chatgpt-prompts-for-academic-writing) | Writing prompts for academic research and papers. |
 | [Prompt Engineering Guide Prompts](https://github.com/dair-ai/Prompt-Engineering-Guide) | Comprehensive prompt examples from the DAIR.AI prompt engineering guide. |
 | [LangGPT](https://github.com/langgptai/LangGPT) | Structured prompt framework with reusable prompt templates. |
+| [DSH Explore](https://dshapp.ai/templates) | Editable prompts for coding games, 3D scenes and dashboards, with interactive examples. |
 
 ## Prompt Engineering Guides
 
